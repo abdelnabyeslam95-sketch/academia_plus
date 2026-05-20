@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Academia Plus — منصة تعليم البرمجة</title>
+
+  <!-- Bootstrap CSS (RTL) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+
+  <!-- FontAwesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="images/WhatsApp Image 2025-10-11 at 18.11.06_61df944f.jpg" alt="logo" width="60" class="me-2">
+        <span class="brand-title">Academia Plus</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <form class="d-flex ms-auto me-3" id="searchForm" role="search">
+          <input id="searchInput" class="form-control me-2" type="search" placeholder="ابحث عن كورس أو مدرب..." aria-label="Search">
+          <button class="btn btn-primary" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+
+        <ul class="navbar-nav align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#hero">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" href="pay-course.html">الكورسات المدفوعه</a></li>
+          <li class="nav-item"><a class="nav-link" href="trainer.html">المدربين</a></li>
+          <li class="nav-item"><a class="nav-link" href="artical.html">المقالات</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">من نحن </a></li>
+          <li class="nav-item ms-2"><a class="btnn" href="dashboard/login.html"> تسجيل دخول</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="hero" class="hero d-flex align-items-center">
+    <div class="container text-center text-dark" data-aos="fade-up">
+      <h1 class="display-5 fw-bold">ابدأ رحلتك في البرمجة مع <span class="text-primary">Academia Plus</span></h1>
+      <p class="lead mt-3 text-muted">مسارات منظمة، كورسات عملية، اختبارات مستوى تفاعلية — كل شيء عشان تتعلم بسرعة وتشتغل</p>
+      <div class="mt-4">
+        <a href="#coursesSection" class="btn btn-primary btn-lg me-2">تصفح الكورسات</a>
+        <a href="#popularSection" class="btn btn-outline-primary btn-lg">الكورسات الأكثر شهرة</a>
+        <a href="dashboard.html" class="btn btn-primary btn-lg me-2">لوحه التحكم</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="video-container">
+    <div class="video-card">
+        <video controls poster="#">
+            <source src="images\WhatsApp Video 2026-04-19 at 4.12.45 AM.mp4" type="video/mp4">
+            متصفحك لا يدعم تشغيل الفيديو.
+        </video>
+    </div>
+</section>
+  <!-- WHY US -->
+  <section class="py-5" data-aos="fade-up">
+    <div class="container">
+      <div class="row g-3 text-center">
+        <div class="col-md-3">
+          <div class="feature-card p-4 rounded shadow-sm">
+            <i class="fa-solid fa-chalkboard-teacher fa-2x text-primary mb-3"></i>
+            <h6 class="fw-bold">مدربون محترفون</h6>
+            <p class="small text-muted">دورات يقدمها مطورون لديهم تجربة عملية.</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="feature-card p-4 rounded shadow-sm">
+            <i class="fa-solid fa-project-diagram fa-2x text-primary mb-3"></i>
+            <h6 class="fw-bold">مشاريع عملية</h6>
+            <p class="small text-muted">كل كورس يتضمن مشاريع تطبيقية لملفك.</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="feature-card p-4 rounded shadow-sm">
+            <i class="fa-solid fa-certificate fa-2x text-primary mb-3"></i>
+            <h6 class="fw-bold">شهادات قابلة للتحميل</h6>
+            <p class="small text-muted">شهادة PDF عند إتمام المستويات بنجاح.</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="feature-card p-4 rounded shadow-sm">
+            <i class="fa-solid fa-headset fa-2x text-primary mb-3"></i>
+            <h6 class="fw-bold">دعم فني</h6>
+            <p class="small text-muted">دعم مباشر وزر تواصل دائم في الفوتر.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES CAROUSEL (auto slide) -->
+  <section id="coursesSection" class="py-5 bg-light" data-aos="fade-up">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="section-title">كورساتنا</h2>
+        <div class="text-muted small">اختر مستوى البداية أو اختبر مستواك أولًا</div>
+      </div>
+
+      <div id="coursesMainCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+        <div class="carousel-inner">
+
+          <!-- carousel item 1 -->
+          <div class="carousel-item active">
+            <div class="row g-4">
+              <!-- course card template -->
+              <div class="col-md-3" data-course-id="html-css">
+                <div class="card course-card h-100 shadow-sm">
+                  <img src="images/WhatsApp Image 2025-10-11 at 19.25.16_ca74c23f.jpg" class="card-img-top" alt="">
+                  <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">HTML &amp; CSS</h5>
+                    <p class="card-text small text-muted">تصميم صفحات الويب وبناء الواجهات.</p>
+                    <div class="mt-auto d-flex justify-content-between align-items-center">
+                 
+                      <div>
+                       
+                        
+                    <a href="htmlcourse.html">    <button class="btn btn-sm btn-outline-primary btn-level"style="margin-right: 50px;" data-course="javascript">التفاصيل</button></a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-3" data-course-id="javascript">
+                <div class="card course-card h-100 shadow-sm">
+                  <img src="images/WhatsApp Image 2025-10-11 at 19.28.01_8b877167.jpg" class="card-img-top" alt="">
+                  <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">JavaScript</h5>
+                    <p class="card-text small text-muted">أضف التفاعل للمواقع وتعلم الجافاسكربت.</p>
+                    <div class="mt-auto d-flex justify-content-between align-items-center">
+                  
+                      <div>
+                       
+                        <a href="jscourse.html">    <button class="btn btn-sm btn-outline-primary btn-level"style="margin-right: 50px;" data-course="javascript">التفاصيل</button></a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-3" data-course-id="python">
+                <div class="card course-card h-100 shadow-sm">
+                  <img src="images/WhatsApp Image 2025-10-11 at 19.31.02_1d42c4a4.jpg" class="card-img-top" alt="">
+                  <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">Python & Data</h5>
+                    <p class="card-text small text-muted">تحليل البيانات وذكاء اصطناعي للمبتدئين.</p>
+                    <div class="mt-auto d-flex justify-content-between align-items-center">
+                  
+                      <div>
+
+                        <a href="paythoncourse.html">    <button class="btn btn-sm btn-outline-primary btn-level"style="margin-right: 50px;" data-course="javascript">التفاصيل</button></a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-3" data-course-id="react">
+                <div class="card course-card h-100 shadow-sm">
+                  <img src="images/WhatsApp Image 2025-10-11 at 19.33.21_a4bfc8ef.jpg" class="card-img-top" alt="">
+                  <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">React.js</h5>
+                    <p class="card-text small text-muted">بناء واجهات تفاعلية حديثة.</p>
+                    <div class="mt-auto d-flex justify-content-between align-items-center">
+                   
+                      <div>
+                      
+                        <a href="reactcourse.html">    <button class="btn btn-sm btn-outline-primary btn-level"style="margin-right: 50px;"  data-course="javascript">التفاصيل</button></a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- carousel item 2 -->
+          <div class="carousel-item">
+            <div class="row g-4">
+              <div class="col-md-3" data-course-id="nodejs">
+                <div class="card course-card h-100 shadow-sm">
+                  <img src="images/WhatsApp Image 2025-10-11 at 19.34.08_cdf5827f.jpg" class="card-img-top" alt="">
+                  <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">Node.js</h5>
+                    <p class="card-text small text-muted">برمجة السيرفرات وبناء APIs.</p>
+                    <div class="mt-auto d-flex justify-content-between align-items-center">
+                   
+                      <div>
+                       
+                        <a href="nodecourse.html">    <button class="btn btn-sm btn-outline-primary btn-level"style="margin-right: 50px;" data-course="javascript">التفاصيل</button></a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-3" data-course-id="php">
+                <div class="card course-card h-100 shadow-sm">
+                  <img src="images/WhatsApp Image 2025-10-11 at 19.32.45_fb306241.jpg" class="card-img-top" alt="">
+                  <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">PHP & Laravel</h5>
+                    <p class="card-text small text-muted">تطوير مواقع ديناميكية احترافية.</p>
+                    <div class="mt-auto d-flex justify-content-between align-items-center">
+                
+                      <div>
+                      
+                        <a href="phpcourse.html">    <button class="btn btn-sm btn-outline-primary btn-level"style="margin-right: 50px;" data-course="javascript">التفاصيل</button></a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-3" data-course-id="flutter">
+                <div class="card course-card h-100 shadow-sm">
+                  <img src="images/WhatsApp Image 2025-10-11 at 19.23.54_0d98206c.jpg" class="card-img-top" alt="">
+                  <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">Flutter</h5>
+                    <p class="card-text small text-muted">تطوير تطبيقات موبايل متعددة المنصات.</p>
+                    <div class="mt-auto d-flex justify-content-between align-items-center">
+                
+                      <div>
+                        
+                        <a href="fluttercourse.html">    <button class="btn btn-sm btn-outline-primary btn-level"style="margin-right: 50px;"  data-course="javascript">التفاصيل</button></a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-3" data-course-id="cplus">
+                <div class="card course-card h-100 shadow-sm">
+                  <img src="images/WhatsApp Image 2025-10-11 at 19.30.09_c4c91730.jpg" class="card-img-top" alt="">
+                  <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">C++</h5>
+                    <p class="card-text small text-muted">البرمجة الكلاسيكية وتطوير الألعاب.</p>
+                    <div class="mt-auto d-flex justify-content-between align-items-center">
+                  
+                      <div>
+                       
+                        <a href="c++course.html">    <button class="btn btn-sm btn-outline-primary btn-level" style="margin-right: 50px;" data-course="javascript">التفاصيل</button></a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#coursesMainCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#coursesMainCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- POPULAR COURSES (compact slider) -->
+  <section id="popularSection" class="py-5" data-aos="fade-up">
+    <div class="container">
+      <h2 class="section-title text-center mb-4">الكورسات الأكثر شهرة</h2>
+      <div id="popularCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3500">
+        <div class="carousel-inner">
+
+          <div class="carousel-item active">
+            <div class="d-flex gap-3 flex-wrap justify-content-center">
+              <div class="card popular-card p-3 text-center shadow-sm">
+                <img src="https://source.unsplash.com/300x200/?python,ai" class="img-fluid mb-2" alt="">
+                <h6>Python for Data</h6>
+                <small class="text-muted">4.8 ⭐ — 12k مشترك</small>
+              </div>
+              <div class="card popular-card p-3 text-center shadow-sm">
+                <img src="https://source.unsplash.com/300x200/?react,app" class="img-fluid mb-2" alt="">
+                <h6>React Advanced</h6>
+                <small class="text-muted">4.7 ⭐ — 9.8k مشترك</small>
+              </div>
+              <div class="card popular-card p-3 text-center shadow-sm">
+                <img src="https://source.unsplash.com/300x200/?flutter,app" class="img-fluid mb-2" alt="">
+                <h6>Flutter Mobile</h6>
+                <small class="text-muted">4.6 ⭐ — 8k مشترك</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="d-flex gap-3 flex-wrap justify-content-center">
+              <div class="card popular-card p-3 text-center shadow-sm">
+                <img src="https://source.unsplash.com/300x200/?javascript,code" class="img-fluid mb-2" alt="">
+                <h6>JavaScript From Zero</h6>
+                <small class="text-muted">4.7 ⭐ — 11k مشترك</small>
+              </div>
+              <div class="card popular-card p-3 text-center shadow-sm">
+                <img src="https://source.unsplash.com/300x200/?nodejs,server" class="img-fluid mb-2" alt="">
+                <h6>Node & APIs</h6>
+                <small class="text-muted">4.5 ⭐ — 7.2k مشترك</small>
+              </div>
+              <div class="card popular-card p-3 text-center shadow-sm">
+                <img src="https://source.unsplash.com/300x200/?laravel,php" class="img-fluid mb-2" alt="">
+                <h6>Laravel Essentials</h6>
+                <small class="text-muted">4.6 ⭐ — 6.5k مشترك</small>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="testSectionVIP"></section>
+
+  <section id="testSectionVIP"></section>
+
+
+  <section class="track-section">
+
+    <div class="big-card">
+  
+      <h2 class="section-title">اختر التراك اللي عايز تختبر نفسك فيه</h2>
+  
+      <div class="tracks">
+  
+        <div class="track-card" data-track="frontend">
+          <h3>Front-End</h3>
+          <p>UI Development & Interactive Web Apps</p>
+        </div>
+  
+        <div class="track-card" data-track="backend">
+          <h3>Back-End</h3>
+          <p>Server, APIs & Databases</p>
+        </div>
+  
+        <div class="track-card" data-track="fullstack">
+          <h3>Full-Stack</h3>
+          <p>Front + Back Integration</p>
+        </div>
+  
+        <div class="track-card" data-track="mobile">
+          <h3>Mobile Development</h3>
+          <p>Android & iOS Apps</p>
+        </div>
+  
+        <div class="track-card" data-track="network">
+          <h3>Network</h3>
+          <p>Infrastructure & Security</p>
+        </div>
+  
+        <div class="track-card" data-track="data">
+          <h3>Data Analysis</h3>
+          <p>Data Processing & Insights</p>
+        </div>
+  
+        <div class="track-card" data-track="cyber">
+          <h3>Cyber Security</h3>
+          <p>Protection & Ethical Hacking</p>
+        </div>
+  
+        <div class="track-card" data-track="ai">
+          <h3>AI & Machine Learning</h3>
+          <p>Smart Systems & Models</p>
+        </div>
+  
+      </div>
+  
+      <button id="examBtn" disabled>🚀 اختبر نفسك الآن</button>
+  
+    </div>
+  
+  </section>
+ 
+
+<!-- الشهادات -->
+<section id="certificates" class="certificates py-5" data-aos="fade-up">
+  <div class="container text-center">
+    <h2 class="mb-4">🏅 الشهادات المعتمدة من Academia Plus</h2>
+    <p class="mb-5">احصل على شهادة معتمدة تثبت مهاراتك بعد إتمام الكورس واجتياز الاختبار النهائي.</p>
+
+    <div class="row g-4 justify-content-center">
+      <!-- HTML -->
+      <div class="col-md-3 col-sm-6">
+        <div class="certificate-card shadow">
+          <img src="images/file_2025-10-20_13.29.57.png" alt="HTML Certificate" class="img-fluid rounded-top">
+          <div class="p-3">
+            <h5>شهادة HTML</h5>
+            <p>للحصول عليها يجب إكمال كورس HTML الأساسي واجتياز الاختبار بنسبة لا تقل عن 80%.</p>
+          </div>
+        </div>
+      </div>
+
+   
+      <!-- React -->
+      <div class="col-md-3 col-sm-6">
+        <div class="certificate-card shadow">
+          <img src="images/file_2025-10-20_13.35.51.png" alt="React Certificate" class="img-fluid rounded-top">
+          <div class="p-3">
+            <h5>شهادة React</h5>
+            <p>للحصول عليها يجب إكمال كورس React وبناء تطبيق متكامل باستخدام المكونات.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- UI/UX -->
+      <div class="col-md-3 col-sm-6">
+        <div class="certificate-card shadow">
+          <img src="images/file_2025-10-20_13.33.09.png" alt="UI UX Certificate" class="img-fluid rounded-top">
+          <div class="p-3">
+            <h5>شهادة UI/UX</h5>
+            <p>تُمنح بعد إتمام كورس تصميم تجربة المستخدم وتنفيذ واجهة تطبيق حقيقية.</p>
+          </div>
+        </div>
+      </div>
+
+    
+
+      <!-- MySQL -->
+      <div class="col-md-3 col-sm-6">
+        <div class="certificate-card shadow">
+          <img src="images/file_2025-10-20_13.31.22.png" alt="MySQL Certificate" class="img-fluid rounded-top">
+          <div class="p-3">
+            <h5>شهادة MySQL</h5>
+            <p>للحصول عليها يجب إكمال كورس قواعد البيانات وتنفيذ مشروع باستخدام SQL Queries.</p>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- INSTRUCTORS (8) -->
+  <section id="instructors" class="py-5 bg-light" data-aos="fade-up">
+    <div class="container">
+      <h2 class="section-title text-center mb-4">فريق المدربين</h2>
+      <div class="row g-4 justify-content-center">
+        <!-- 8 instructors -->
+        <div class="col-sm-6 col-md-3">
+          <div class="card text-center p-3 shadow-sm instructor-card" data-aos="zoom-in">
+            <img src="#" class="rounded-circle mx-auto instructor-img" alt="">
+            <h6 class="mt-3 mb-0">أ. أحمد سمير</h6>
+            <small class="text-muted">Front-End</small>
+            <div class="mt-2">
+              <a href="#" class="text-primary me-1"><i class="fa-brands fa-github"></i></a>
+              <a href="#" class="text-primary me-1"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3">
+          <div class="card text-center p-3 shadow-sm instructor-card" data-aos="zoom-in">
+            <img src="#" class="rounded-circle mx-auto instructor-img" alt="">
+            <h6 class="mt-3 mb-0">د. سارة نادر</h6>
+            <small class="text-muted">Data Scientist</small>
+            <div class="mt-2">
+              <a href="#" class="text-primary me-1"><i class="fa-brands fa-github"></i></a>
+              <a href="#" class="text-primary me-1"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3">
+          <div class="card text-center p-3 shadow-sm instructor-card" data-aos="zoom-in">
+            <img src="#" class="rounded-circle mx-auto instructor-img" alt="">
+            <h6 class="mt-3 mb-0">م. خالد عمرو</h6>
+            <small class="text-muted">React / Fullstack</small>
+            <div class="mt-2">
+              <a href="#" class="text-primary me-1"><i class="fa-brands fa-github"></i></a>
+              <a href="#" class="text-primary me-1"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3">
+          <div class="card text-center p-3 shadow-sm instructor-card" data-aos="zoom-in">
+            <img src="#" class="rounded-circle mx-auto instructor-img" alt="">
+            <h6 class="mt-3 mb-0">م. ندى عاطف</h6>
+            <small class="text-muted">UX/UI</small>
+            <div class="mt-2">
+              <a href="#" class="text-primary me-1"><i class="fa-brands fa-dribbble"></i></a>
+              <a href="#" class="text-primary me-1"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- extra four -->
+        <div class="col-sm-6 col-md-3">
+          <div class="card text-center p-3 shadow-sm instructor-card" data-aos="zoom-in">
+            <img src="#" class="rounded-circle mx-auto instructor-img" alt="">
+            <h6 class="mt-3 mb-0">د. إيهاب سمير</h6>
+            <small class="text-muted">Node.js</small>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3">
+          <div class="card text-center p-3 shadow-sm instructor-card" data-aos="zoom-in">
+            <img src="#" class="rounded-circle mx-auto instructor-img" alt="">
+            <h6 class="mt-3 mb-0">م. ماي كلين</h6>
+            <small class="text-muted">Python</small>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3">
+          <div class="card text-center p-3 shadow-sm instructor-card" data-aos="zoom-in">
+            <img src="#" class="rounded-circle mx-auto instructor-img" alt="">
+            <h6 class="mt-3 mb-0">م. طارق حسان</h6>
+            <small class="text-muted">Flutter</small>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3">
+          <div class="card text-center p-3 shadow-sm instructor-card" data-aos="zoom-in">
+            <img src="#" class="rounded-circle mx-auto instructor-img" alt="">
+            <h6 class="mt-3 mb-0">م. لمى جمال</h6>
+            <small class="text-muted">PHP / Laravel</small>
+          </div>
+        </div>
+      <div style="text-align: center;">
+        
+        <a href="trainer.html">    <button class="btn btn-sm btn-outline-primary btn-level" style="padding-left: 50px; padding-right: 50px; padding-top: 10px; padding-bottom: 10px;"  >تعرف على جميع المدربين</button></a>
+      
+      </div>
+        
+      </div>
+    </div>
+  </section>
+
+
+  <section id="testimonials" class="testimonials section">
+    <h2 class="section-title">آراء طلابنا</h2>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4" data-aos="fade-up">
+          <div class="testimonial-card">
+            <p>"أكاديميا بلس غيرت مساري المهني! اتعلمت HTML و CSS بطريقة سهلة جدًا."</p>
+            <h6>محمد علي - مطور واجهات</h6>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="150">
+          <div class="testimonial-card">
+            <p>"أفضل منصة لتعلم البرمجة بالعربي، والمدربين محترفين فعلًا."</p>
+            <h6>سارة محمود - Front End Developer</h6>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="testimonial-card">
+            <p>"اختبارات تحديد المستوى ساعدتني أبدأ من المستوى المناسب لي."</p>
+            <h6>أحمد يوسف - Backend Developer</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- الأسئلة الشائعة -->
+<section id="faq" class="faq py-5" data-aos="fade-up">
+  <div class="container">
+    <h2 class="text-center mb-4">الأسئلة الشائعة 💡</h2>
+
+    <div class="accordion" id="faqAccordion">
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+          <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true">
+            هل المنصة مجانية أم مدفوعة؟
+          </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            يمكنك البدء مجانًا في بعض الكورسات، بينما الكورسات المتقدمة تكون باشتراك رمزي.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingTwo">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+            هل أستطيع الحصول على شهادة بعد الانتهاء من الكورس؟
+          </button>
+        </h2>
+        <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            نعم، بعد اجتياز جميع المستويات والاختبارات تحصل على شهادة موثقة من Academia Plus.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingThree">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+            هل يمكنني التعلم من الجوال؟
+          </button>
+        </h2>
+        <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            بالتأكيد! المنصة متجاوبة بالكامل وتعمل على جميع الأجهزة سواء كمبيوتر أو جوال أو تابلت.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingFour">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+            كيف أحدد مستواي وأبدأ من أين؟
+          </button>
+        </h2>
+        <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            يمكنك إجراء اختبار تحديد المستوى الموجود في الصفحة لتعرف من أين تبدأ رحلتك التعليمية.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- تواصل معنا -->
+<section id="contact" class="contact py-5" data-aos="fade-up">
+  <div class="container">
+    <h2 class="text-center mb-4">تواصل معنا 📩</h2>
+    <p class="text-center mb-5">نسعد بتواصلك معنا للإجابة على أي استفسار أو اقتراح.</p>
+
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <form id="contactForm" class="p-4 shadow rounded bg-white">
+          <div class="mb-3">
+            <label for="name" class="form-label">الاسم الكامل</label>
+            <input type="text" id="name" class="form-control" placeholder="اكتب اسمك هنا" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="email" class="form-label">البريد الإلكتروني</label>
+            <input type="email" id="email" class="form-control" placeholder="example@email.com" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="message" class="form-label">رسالتك</label>
+            <textarea id="message" rows="4" class="form-control" placeholder="اكتب رسالتك هنا..." required></textarea>
+          </div>
+
+          <div class="text-center">
+            <button type="submit" class="btn btn-primary px-4 py-2">إرسال</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+ 
+
+  <!-- CONTACT / FOOTER -->
+  <footer id="contact" class="py-5">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <h5 class="fw-bold">تواصل مع الدعم</h5>
+          <p class="text-muted small mb-2">لو عندك سؤال أو تحتاج مساعدة، فريق الدعم موجود دائمًا.</p>
+          <a href="mailto:support@academiaplus.com" class="btn btn-outline-primary btn-sm me-2"><i class="fa-solid fa-envelope"></i> راسلنا</a>
+          <a href="#" class="btn btn-primary btn-sm" id="openSupportChat"><i class="fa-solid fa-comments"></i> تواصل مباشر</a>
+        </div>
+        <div class="col-md-4 text-md-start text-center mt-3 mt-md-0">
+          <small class="text-muted">© 2025 Academia Plus — جميع الحقوق محفوظة</small>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

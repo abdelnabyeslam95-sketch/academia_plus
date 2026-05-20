@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إتمام الدفع | Academia Plus</title>
+<style>
+    *{ margin:0; padding:0; box-sizing:border-box; font-family:"Cairo",sans-serif; }
+    body{ direction:rtl; background:#f4f6f9; color: #333; }
+    
+    .navbar { background: linear-gradient(90deg, #1f2c9c, #2f80ed); padding: 15px 25px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
+    .navbar-brand { font-weight: 700; color: #fff !important; font-size: 1.8rem; text-decoration: none; }
+
+    .checkout-container { width: 90%; max-width: 1100px; margin: 40px auto; display: flex; gap: 30px; flex-wrap: wrap; }
+
+    /* الجزء الأيمن: ملخص الطلب */
+    .order-summary { flex: 1; background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); height: fit-content; border-top: 5px solid #ffc107; }
+    
+    /* الجزء الأيسر: بيانات الدفع */
+    .payment-section { flex: 2; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+
+    h2 { color: #1f2c9c; font-size: 22px; margin-bottom: 20px; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px; }
+
+    .summary-item { display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 17px; }
+    .total-price { font-size: 22px; font-weight: 800; color: #1f2c9c; border-top: 2px solid #f0f0f0; padding-top: 15px; margin-top: 15px; }
+
+    .form-group { margin-bottom: 15px; }
+    label { display: block; margin-bottom: 8px; font-weight: 600; }
+    input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; }
+
+    .pay-methods { margin-top: 25px; }
+    .method { display: flex; align-items: center; padding: 15px; border: 2px solid #eef2f7; border-radius: 10px; margin-bottom: 10px; cursor: pointer; transition: 0.3s; }
+    .method.active { border-color: #2f80ed; background: #f8fbff; }
+    .method i { font-size: 20px; margin-left: 10px; color: #1f2c9c; }
+
+    .pay-btn { width: 100%; background: #ffc107; color: #000; border: none; padding: 18px; border-radius: 10px; font-size: 18px; font-weight: 700; cursor: pointer; margin-top: 20px; transition: 0.3s; }
+    .pay-btn:hover { background: #e0a800; transform: translateY(-2px); }
+
+    @media (max-width: 768px) { .checkout-container { flex-direction: column-reverse; } }
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container"><a class="navbar-brand" href="#">Academia Plus</a></div>
+</nav>
+
+<div class="checkout-container">
+    <div class="payment-section">
+        <h2>بيانات المشترك</h2>
+        <div class="form-group">
+            <label>الاسم الكامل</label>
+            <input type="text" placeholder="أدخل اسمك كما في الهوية">
+        </div>
+        <div class="form-group">
+            <label>البريد الإلكتروني</label>
+            <input type="email" placeholder="example@mail.com" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+        </div>
+
+        <h2 style="margin-top: 30px;">وسيلة الدفع</h2>
+        <div class="pay-methods">
+            <div class="method active" onclick="selectMe(this)">
+                <input type="radio" name="p" checked style="margin-left:10px">
+                <i class="fas fa-credit-card"></i> بطاقة ائتمانية
+            </div>
+            <div class="method" onclick="selectMe(this)">
+                <input type="radio" name="p" style="margin-left:10px">
+                <i class="fas fa-mobile-alt"></i> فودافون كاش / محفظة
+            </div>
+        </div>
+        <button class="pay-btn">تأكيد الدفع والاشتراك</button>
+    </div>
+
+    <div class="order-summary">
+        <h2>ملخص الحجز</h2>
+        <div class="summary-item">
+            <span>الكورس:</span>
+            <strong id="courseName">تحميل...</strong>
+        </div>
+        <div class="summary-item">
+            <span>السعر الأساسي:</span>
+            <span id="basePrice">0</span>
+        </div>
+        <div class="summary-item" style="color: #27ae60;">
+            <span>رسوم التسجيل:</span>
+            <span>مجاناً</span>
+        </div>
+        <div class="summary-item total-price">
+            <span>الإجمالي:</span>
+            <span id="totalPrice">0</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    // كود استخراج البيانات من الرابط (URL Parameters)
+    function getDetails() {
+        const params = new URLSearchParams(window.location.search);
+        const course = params.get('course') || "كورس غير محدد";
+        const price = params.get('price') || "0";
+
+        document.getElementById('courseName').innerText = course;
+        document.getElementById('basePrice').innerText = price + " ج.م";
+        document.getElementById('totalPrice').innerText = price + " ج.م";
+    }
+
+    function selectMe(el) {
+        document.querySelectorAll('.method').forEach(m => m.classList.remove('active'));
+        el.classList.add('active');
+        el.querySelector('input').checked = true;
+    }
+
+    // تشغيل الدالة عند تحميل الصفحة
+    window.onload = getDetails;
+</script>
+
+</body>
+</html>

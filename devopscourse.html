@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دبلومة DevOps المهنية | Academia Plus</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Cairo",sans-serif;
+}
+
+body{
+direction:rtl;
+background:#f4f6f9;
+scroll-behavior:smooth;
+}
+
+/* ===== NAVBAR (نفس ستايلك الأصلي) ===== */
+.navbar {
+    background: linear-gradient(90deg, #1f2c9c, #2f80ed);
+    padding: 15px 25px;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .navbar-brand {
+    font-weight: 700;
+    color: #ffffff !important;
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+    text-decoration: none;
+  }
+  
+  .nav-link {
+    font-weight: 500;
+    color: #f1f5f9 !important;
+    margin: 0px;
+    transition: 0.3s ease;
+    text-decoration: none;
+  }
+  
+  .nav-link:hover {
+    color: #caf0f8 !important;
+  }
+  
+  .btnn {
+    background-color: rgb(241, 240, 243);
+    color: #3712bd;
+    border: 1px solid rgb(67, 67, 248);
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin: 5px;
+    transition: 0.3s ease;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .btnn:hover {
+    background: #3f22e0;
+    transform: scale(1.05);
+    color: white;
+  }
+
+/* Hero (نفس ستايلك الأصلي) */
+.hero{
+background:linear-gradient(to left,#0d6efd,#0b5ed7);
+color:#fff;
+padding:90px 0;
+}
+.hero-content{
+width:85%;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+}
+.hero-text{
+max-width:520px;
+}
+.hero-text h1{
+font-size:40px;
+margin-bottom:15px;
+}
+.hero-text p{
+line-height:1.9;
+margin-bottom:25px;
+}
+.bttn{
+background:#ffc107;
+border:none;
+padding:14px 35px;
+border-radius:8px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+text-decoration: none;
+color: #000;
+display: inline-block;
+}
+.bttn:hover{
+background:#e0a800;
+transform:scale(1.05);
+}
+.hero img{
+width:240px;
+}
+
+/* Sections */
+section{
+padding:70px 0;
+}
+.container{
+width:85%;
+margin:auto;
+}
+h2{
+color:#0d6efd;
+margin-bottom:25px;
+font-size:28px;
+}
+p,li{
+line-height:1.9;
+color:#444;
+}
+
+/* Stats */
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+.stat{
+background:#fff;
+padding:25px;
+text-align:center;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,.05);
+}
+.stat h3{
+color:#0d6efd;
+font-size:26px;
+}
+
+/* Cards */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+.card{
+background:#fff;
+padding:25px;
+border-right:5px solid #0d6efd;
+border-radius:10px;
+box-shadow:0 4px 15px rgba(0,0,0,.06);
+transition:.3s;
+}
+.card:hover{
+transform:translateY(-6px);
+}
+
+/* YouTube Style (محسن ببرواز أحمر) */
+.yt-card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    text-align: center;
+    border-bottom: 5px solid #ff0000;
+    transition: 0.3s;
+    text-decoration: none;
+    display: block;
+}
+.yt-card:hover {
+    transform: translateY(-10px);
+}
+.yt-card i {
+    font-size: 50px;
+    color: #ff0000;
+    margin-bottom: 15px;
+}
+.yt-card h4 {
+    color: #333;
+    margin-bottom: 10px;
+}
+.yt-link-text {
+    color: #ff0000;
+    font-weight: bold;
+    margin-top: 15px;
+    display: block;
+}
+
+/* Accordion */
+.accordion{
+background:#fff;
+border-radius:10px;
+margin-bottom:15px;
+overflow:hidden;
+}
+.accordion-header{
+padding:18px;
+cursor:pointer;
+font-weight:bold;
+background:#0d6efd;
+color:#fff;
+display: flex;
+justify-content: space-between;
+}
+.accordion-content{
+display:none;
+padding:18px;
+background:#f9f9f9;
+}
+
+/* Instructor */
+.instructor{
+display:flex;
+gap:30px;
+align-items:center;
+flex-wrap:wrap;
+background: #fff;
+padding: 25px;
+border-radius: 10px;
+}
+.instructor img{
+width:160px;
+border-radius:50%;
+border: 5px solid #0d6efd;
+}
+
+/* CTA */
+.cta{
+background:#0d6efd;
+color:#fff;
+text-align:center;
+padding:90px 0;
+}
+.cta h2{
+color:#fff;
+font-size:32px;
+margin-bottom:25px;
+}
+
+@media(max-width:768px){
+.hero-content{text-align:center; justify-content: center;}
+.hero img{margin-top:40px;}
+.instructor{text-align:center; justify-content:center;}
+}
+</style>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="images/WhatsApp Image 2025-10-11 at 18.11.06_61df944f.jpg" alt="logo" width="60" class="me-2">
+        <span class="brand-title">Academia Plus</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <form class="d-flex ms-auto me-3" id="searchForm" role="search">
+          <input id="searchInput" class="form-control me-2" type="search" placeholder="ابحث عن كورس أو مدرب..." aria-label="Search">
+          <button class="btn btn-primary" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+
+        <ul class="navbar-nav align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" href="pay-course.html">الكورسات المدفوعه</a></li>
+          <li class="nav-item"><a class="nav-link" href="trainer.html">المدربين</a></li>
+          <li class="nav-item"><a class="nav-link" href="artical.html">المقالات</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">من نحن </a></li>
+          <li class="nav-item ms-2"><a class="btnn" href="dashboard/login.html"> تسجيل دخول</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+<section class="hero">
+<div class="hero-content">
+<div class="hero-text">
+<h1>كورس DevOps Engineer الشامل</h1>
+<p>أغلق الفجوة بين التطوير والعمليات. تعلم أتمتة الأنظمة، إدارة الحاويات (Containers)، وبناء أنابيب الـ CI/CD باستخدام أقوى الأدوات العالمية.</p>
+<a href="#content" class="bttn">ابدأ مسارك المهني الآن</a>
+</div>
+<img src="https://cdn-icons-png.flaticon.com/512/5115/5115293.png" alt="DevOps Logo">
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="stats">
+<div class="stat"><h3>280+</h3><p>درس فيديو</p></div>
+<div class="stat"><h3>20</h3><p>لاب تطبيقي</p></div>
+<div class="stat"><h3>Cloud</h3><p>AWS & Azure</p></div>
+<div class="stat"><h3>Infinity</h3><p>أتمتة كاملة</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<h2>ماذا ستتقن في هذا المسار</h2>
+<div class="grid">
+<div class="card">إدارة أنظمة Linux الاحترافية</div>
+<div class="card">أتمتة البنية التحتية (Terraform)</div>
+<div class="card">تقنيات الحاويات (Docker & K8s)</div>
+<div class="card">أنابيب النشر المستمر (Jenkins)</div>
+<div class="card">إدارة الإعدادات (Ansible)</div>
+<div class="card">المراقبة والتحليل (Prometheus)</div>
+<div class="card">خدمات السحابة (AWS Services)</div>
+<div class="card">التعامل مع Git & GitHub Actions</div>
+<div class="card">أمن العمليات (DevSecOps)</div>
+</div>
+</div>
+</section>
+
+<section style="background: #eef2f7;">
+    <div class="container">
+        <h2 style="text-align: center;">أفضل مصادر اليوتيوب لتعلم الـ DevOps</h2>
+        <div class="grid">
+            <a href="https://www.youtube.com/@TechWorldwithNana" target="_blank" class="yt-card">
+                <i class="fab fa-youtube"></i>
+                <h4>TechWorld with Nana</h4>
+                <p>أفضل قناة تشرح Docker, Kubernetes و CI/CD بأسلوب بصري مذهل.</p>
+                <span class="yt-link-text">زيارة القناة</span>
+            </a>
+            <a href="https://www.youtube.com/@TheAbdelrahman" target="_blank" class="yt-card">
+                <i class="fab fa-youtube"></i>
+                <h4>The Abdelrahman</h4>
+                <p>قناة عربية رائدة في شرح الـ DevOps والـ Cloud بشكل عملي ومبسط.</p>
+                <span class="yt-link-text">زيارة القناة</span>
+            </a>
+            <a href="https://www.youtube.com/@KunalsKushwaha" target="_blank" class="yt-card">
+                <i class="fab fa-youtube"></i>
+                <h4>Kunal Kushwaha</h4>
+                <p>دروس شاملة في الـ Open Source ومفاهيم الـ DevOps الأساسية.</p>
+                <span class="yt-link-text">زيارة القناة</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="content">
+<div class="container">
+<h2>المنهج الدراسي للدبلومة</h2>
+<div class="accordion">
+<div class="accordion-header">الوحدة 1: الأساسيات و Linux Administration <span>▼</span></div>
+<div class="accordion-content">تعلم التعامل مع الـ Terminal، إدارة الصلاحيات، وكتابة Bash Scripts.</div>
+</div>
+<div class="accordion">
+<div class="accordion-header">الوحدة 2: الحاويات والبيئات المعزولة (Docker) <span>▼</span></div>
+<div class="accordion-content">بناء الصور (Images)، إدارة الـ Volumes، والـ Docker Compose.</div>
+</div>
+<div class="accordion">
+<div class="accordion-header">الوحدة 3: الأتمتة والـ CI/CD Pipelines <span>▼</span></div>
+<div class="accordion-content">بناء دورة حياة كاملة للتطبيق من الكود وحتى النشر باستخدام Jenkins و GitHub Actions.</div>
+</div>
+<div class="accordion">
+<div class="accordion-header">الوحدة 4: إدارة الأوركسترا (Kubernetes) <span>▼</span></div>
+<div class="accordion-content">إدارة تطبيقات الـ Microservices على نطاق واسع وتوزيع الأحمال.</div>
+</div>
+</div>
+</section>
+
+<section id="instructor">
+<div class="container">
+<h2>المدرب</h2>
+<div class="instructor">
+<img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Instructor">
+<div>
+    <h3>م. محمد سليم</h3>
+    <p>خبير DevOps و SRE عمل في كبرى الشركات التقنية العالمية، متخصص في حلول السحابة وأتمتة الأنظمة المعقدة.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<h2>الأسئلة الشائعة</h2>
+<div class="accordion">
+<div class="accordion-header">هل الكورس يتطلب خلفية برمجية؟ <span>▼</span></div>
+<div class="accordion-content">يفضل معرفة بأساسيات البرمجة (مثل Python أو Bash)، ولكننا نبدأ من الأساسيات التقنية.</div>
+</div>
+<div class="accordion">
+<div class="accordion-header">ما هو أهم أداة سنتعلمها؟ <span>▼</span></div>
+<div class="accordion-content">سنركز بشكل كبير على Docker و Kubernetes لأنهما عصب الـ DevOps في الوقت الحالي.</div>
+</div>
+</div>
+</section>
+
+<section class="cta">
+<h2>كن المهندس الذي تبحث عنه الشركات الكبرى</h2>
+<br>
+<a href="payment.html?course=  دبلومه DevOps&price=2000" class="bttn" style="text-decoration:none">اشترك الآن</a>
+</section>
+
+<script>
+document.querySelectorAll(".accordion-header").forEach(item=>{
+item.addEventListener("click",()=>{
+const content=item.nextElementSibling;
+content.style.display = content.style.display==="block" ? "none":"block";
+});
+});
+</script>
+
+</body>
+</html>

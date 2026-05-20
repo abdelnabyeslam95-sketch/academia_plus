@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عنا - Academia Plus | محتوى شامل</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Cairo",sans-serif;}
+body{direction:rtl;background:#f4f6f9;color:#444;scroll-behavior:smooth;}
+a{text-decoration:none;color:inherit;}
+.navbar {
+    background: linear-gradient(90deg, #1f2c9c, #2f80ed);
+    padding: 15px 25px;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .navbar-brand {
+    font-weight: 700;
+    color: #ffffff !important;
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+  }
+  
+  .nav-link {
+    font-weight: 500;
+    color: #f1f5f9 !important;
+    margin: 0px;
+    transition: 0.3s ease;
+  }
+  
+  .nav-link:hover {
+    color: #caf0f8 !important;
+  }
+  
+  
+  .btnn {
+    background-color: rgb(241, 240, 243);
+    color: #3712bd;
+    border: 1px solid rgb(67, 67, 248);
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin: 5px;
+    transition: 0.3s ease;
+    text-decoration: none;
+    font-weight: 500;
+
+  }
+  .btnn:hover {
+    background: #3f22e0;
+    transform: scale(1.05);
+    color: white;
+  }
+   
+
+/* Hero */
+.hero{background:linear-gradient(to left,#0d6efd,#0b5ed7);color:#fff;text-align:center;padding:120px 20px;}
+.hero h1{font-size:48px;margin-bottom:20px;opacity:0;transform:translateY(20px);transition:1s;}
+.hero p{font-size:20px;max-width:800px;margin:auto;opacity:0;transform:translateY(20px);transition:1s;}
+.btn-glow{margin-top:25px;background:#ffc107;color:#fff;padding:14px 35px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;font-size:16px;box-shadow:0 0 20px rgba(255,193,7,0.6);transition:.5s;}
+.btn-glow:hover{box-shadow:0 0 35px rgba(255,193,7,1);transform:scale(1.05);}
+
+/* Mission & Vision */
+.mission{width:90%;margin:auto;padding:80px 0;display:flex;flex-wrap:wrap;gap:50px;justify-content:center;}
+.mission .box{flex:1 1 400px;background:#fff;padding:40px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,0.08);opacity:0;transform:translateY(20px);transition:1s;}
+.mission .box h2{color:#0d6efd;margin-bottom:15px;font-size:26px;}
+.mission .box p{font-size:17px;line-height:1.8;color:#555;}
+
+/* Stats */
+.stats{background:#e6f0ff;padding:70px 20px;text-align:center;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;}
+.stat-box{background:#fff;padding:25px;border-radius:15px;box-shadow:0 6px 20px rgba(0,0,0,0.08);opacity:0;transform:translateY(20px);transition:1s;}
+.stat-box:hover{transform:scale(1.05);}
+.stat-box h3{color:#0d6efd;font-size:28px;margin-bottom:10px;}
+.stat-box p{font-size:16px;color:#555;}
+
+/* Courses Section */
+.courses{width:90%;margin:auto;padding:80px 0;text-align:center;}
+.courses h2{color:#0d6efd;font-size:32px;margin-bottom:40px;opacity:0;transform:translateY(20px);transition:1s;}
+.courses-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px;}
+.course-card{background:#fff;padding:25px;border-radius:20px;box-shadow:0 8px 25px rgba(0,0,0,0.12);opacity:0;transform:translateY(20px);transition:1s;text-align:center;}
+.course-card img{width:80px;margin-bottom:20px;}
+.course-card h3{color:#0d6efd;font-size:20px;margin-bottom:10px;}
+.course-card p{font-size:14px;color:#555;line-height:1.7;}
+.course-card .btn-sub{margin-top:15px;background:#0d6efd;color:#fff;padding:10px 25px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;transition:.3s;}
+.course-card .btn-sub:hover{background:#0b5ed7;transform:scale(1.05);}
+
+/* Team Section */
+.team{width:90%;margin:auto;padding:80px 0;text-align:center;}
+.team h2{color:#0d6efd;font-size:32px;margin-bottom:40px;opacity:0;transform:translateY(20px);transition:1s;}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px;}
+.team-card{background:#fff;padding:25px;border-radius:20px;box-shadow:0 8px 25px rgba(0,0,0,0.12);opacity:0;transform:translateY(20px);transition:1s;text-align:center;}
+.team-card:hover{transform:scale(1.05);box-shadow:0 15px 35px rgba(0,0,0,0.18);}
+.team-card img{width:120px;height:120px;border-radius:50%;margin-bottom:20px;}
+.team-card h3{color:#0d6efd;font-size:20px;margin-bottom:10px;}
+.team-card p{font-size:14px;color:#555;line-height:1.7;}
+
+/* Responsive */
+@media(max-width:768px){.hero h1{font-size:36px;}.hero p{font-size:17px;}.mission{flex-direction:column;}.team-grid{grid-template-columns:1fr;}.courses-grid{grid-template-columns:1fr;}}
+</style>
+<!-- Bootstrap CSS (RTL) -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+
+</head>
+<body>
+
+ <!-- NAVBAR -->
+ <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom fixed-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <img src="images/WhatsApp Image 2025-10-11 at 18.11.06_61df944f.jpg" alt="logo" width="60" class="me-2">
+      <span class="brand-title">Academia Plus</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <form class="d-flex ms-auto me-3" id="searchForm" role="search">
+        <input id="searchInput" class="form-control me-2" type="search" placeholder="ابحث عن كورس أو مدرب..." aria-label="Search">
+        <button class="btn btn-primary" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </form>
+
+      <ul class="navbar-nav align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">الرئيسية</a></li>
+        <li class="nav-item"><a class="nav-link" href="pay-course.html">الكورسات المدفوعه</a></li>
+        <li class="nav-item"><a class="nav-link" href="trainer.html">المدربين</a></li>
+        <li class="nav-item"><a class="nav-link" href="artical.html">المقالات</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">من نحن </a></li>
+        <li class="nav-item ms-2"><a class="btnn" href="dashboard/login.html"> تسجيل دخول</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <h1>من نحن في Academia Plus</h1>
+  <p>ملتزمون بتقديم تجربة تعليمية عملية واحترافية لكل طالب في مختلف التراكات البرمجية.</p>
+ 
+</section>
+
+<!-- Mission & Vision -->
+<section class="mission">
+  <div class="box">
+    <h2>رؤيتنا</h2>
+    <p>تمكين الطلاب من اكتساب المهارات العملية وبناء مشاريع حقيقية تمكنهم من سوق العمل.</p>
+  </div>
+  <div class="box">
+    <h2>مهمتنا</h2>
+    <p>تقديم محتوى تدريجي، عملي، ومتقن مع مدربين خبراء لضمان تطوير مهارات الطلاب على أعلى مستوى.</p>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="stats">
+  <div class="stat-box"><h3>1500+</h3><p>طالب مسجل</p></div>
+  <div class="stat-box"><h3>20+</h3><p>مدرب خبير</p></div>
+  <div class="stat-box"><h3>300+</h3><p>مشروع عملي</p></div>
+  <div class="stat-box"><h3>10+</h3><p>سنوات خبرة</p></div>
+</section>
+
+<!-- Courses Section -->
+<section class="courses">
+<h2>الكورسات المتاحة وأهميتها</h2>
+<div class="courses-grid">
+  <div class="course-card">
+    <img src="https://cdn-icons-png.flaticon.com/512/919/919826.png" alt="HTML & CSS">
+    <h3>كورس HTML & CSS</h3>
+    <p>تعلم أساسيات تصميم صفحات الويب بشكل احترافي وبناء مشاريع عملية متكاملة.</p>
+    <button class="btn-sub">اشتراك</button>
+  </div>
+  <div class="course-card">
+    <img src="https://cdn-icons-png.flaticon.com/512/919/919828.png" alt="JavaScript">
+    <h3>كورس JavaScript</h3>
+    <p>تعلم البرمجة الديناميكية والتحكم في عناصر الصفحة وإنشاء واجهات تفاعلية.</p>
+    <button class="btn-sub">اشتراك</button>
+  </div>
+  <div class="course-card">
+    <img src="https://cdn-icons-png.flaticon.com/512/919/919831.png" alt="React">
+    <h3>كورس React</h3>
+    <p>تطوير تطبيقات واجهات المستخدم الحديثة باستخدام مكتبة React وبناء مشاريع حقيقية.</p>
+    <button class="btn-sub">اشتراك</button>
+  </div>
+  <div class="course-card">
+    <img src="https://cdn-icons-png.flaticon.com/512/919/919830.png" alt="Python">
+    <h3>كورس Python</h3>
+    <p>تعلم البرمجة بلغة بايثون لإنشاء مشاريع عملية وتطبيقات حقيقية من البداية حتى الاحتراف.</p>
+    <button class="btn-sub">اشتراك</button>
+  </div>
+  <div class="course-card">
+    <img src="https://cdn-icons-png.flaticon.com/512/919/919835.png" alt="PHP">
+    <h3>كورس PHP</h3>
+    <p>تعلم البرمجة الخلفية لتطوير مواقع ديناميكية وقواعد بيانات متكاملة.</p>
+    <button class="btn-sub">اشتراك</button>
+  </div>
+  <div class="course-card">
+    <img src="https://cdn-icons-png.flaticon.com/512/919/919839.png" alt="Node.js">
+    <h3>كورس Node.js</h3>
+    <p>تعلم تطوير التطبيقات الخلفية الحديثة وربطها مع قواعد البيانات بشكل احترافي.</p>
+    <button class="btn-sub">اشتراك</button>
+  </div>
+</div>
+</section>
+
+<!-- Team -->
+<section class="team">
+<h2>فريقنا</h2>
+<div class="team-grid">
+  <div class="team-card">
+    <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="">
+    <h3>أحمد سامي</h3>
+    <p>Front-End Expert، خبرة 8 سنوات، أكثر من 50 مشروع عملي ناجح.</p>
+  </div>
+  <div class="team-card">
+    <img src="https://cdn-icons-png.flaticon.com/512/149/149072.png" alt="">
+    <h3>خالد يوسف </h3>
+    <p>Full Stack Developer، خبرة في Node.js, React, Databases، أكثر من 40 كورس.</p>
+  </div>
+  <div class="team-card">
+    <img src="https://cdn-icons-png.flaticon.com/512/149/149073.png" alt="">
+    <h3> منى جمال</h3>
+    <p>Mobile App Specialist، خبرة في Flutter و React Native، تطوير تطبيقات عملية.</p>
+  </div>
+</div>
+</section>
+
+<script>
+// Fade-in عند Scroll
+const faders = document.querySelectorAll('.hero h1, .hero p, .mission .box, .stat-box, .courses h2, .course-card, .team h2, .team-card');
+const appearOptions = {threshold:0.2, rootMargin:"0px 0px -50px 0px"};
+const appearOnScroll = new IntersectionObserver(function(entries, observer){
+  entries.forEach(entry=>{
+    if(!entry.isIntersecting) return;
+    entry.target.style.opacity='1';
+    entry.target.style.transform='translateY(0)';
+    observer.unobserve(entry.target);
+  });
+}, appearOptions);
+
+faders.forEach(fader=>{appearOnScroll.observe(fader);});
+</script>
+
+</body>
+</html>
