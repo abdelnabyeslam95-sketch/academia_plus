@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الكورسات المدفوعة - Deluxe Icons</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Cairo",sans-serif;}
+body{direction:rtl;background:#f4f6f9;}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    background: linear-gradient(90deg, #1f2c9c, #2f80ed);
+    padding: 15px 25px;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .navbar-brand {
+    font-weight: 700;
+    color: #ffffff !important;
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+  }
+  
+  .nav-link {
+    font-weight: 500;
+    color: #f1f5f9 !important;
+    margin: 0px;
+    transition: 0.3s ease;
+  }
+  
+  .nav-link:hover {
+    color: #caf0f8 !important;
+  }
+  
+  
+  .btnn {
+    background-color: rgb(241, 240, 243);
+    color: #3712bd;
+    border: 1px solid rgb(67, 67, 248);
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin: 5px;
+    transition: 0.3s ease;
+    text-decoration: none;
+    font-weight: 500;
+
+  }
+  .btnn:hover {
+    background: #3f22e0;
+    transform: scale(1.05);
+    color: white;
+  }
+/* Hero */
+.hero{background:linear-gradient(to left,#0d6efd,#0b5ed7);color:#fff;padding:100px 0;text-align:center;}
+.hero h1{font-size:46px;margin-bottom:12px;}
+.hero p{line-height:1.8;font-size:19px;}
+
+/* Cards Container */
+.cards-container{
+  width:90%;
+  margin:auto;
+  padding:60px 0;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+  gap:35px;
+  perspective:1500px;
+}
+
+/* Single Card */
+.card{
+  background:linear-gradient(145deg,#ffffff,#e6f0ff);
+  border-radius:25px;
+  padding:40px 30px;
+  box-shadow:0 20px 30px rgba(0,0,0,0.15);
+  position:relative;
+  overflow:hidden;
+  transition:transform 0.3s, box-shadow 0.3s;
+  cursor:pointer;
+  transform-style: preserve-3d;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+}
+.card:hover{transform:rotateY(8deg) rotateX(8deg) translateZ(10px);box-shadow:0 30px 50px rgba(0,0,0,0.3);}
+.card img{width:100px;height:100px;margin-bottom:20px;}
+.card h3{color:#0d6efd;margin-bottom:15px;font-size:28px;position:relative;z-index:1;}
+.card p{color:#444;line-height:1.7;margin-bottom:15px;position:relative;z-index:1;}
+.card .price{color:#e53935;font-weight:bold;font-size:22px;margin-bottom:20px;}
+.card .btn{background:#ffc107;border:none;padding:14px 35px;border-radius:10px;font-weight:bold;cursor:pointer;transition:0.3s;position:relative;z-index:1;}
+.card .btn:hover{background:#e0a800;transform:scale(1.05);}
+
+/* Decorative shapes */
+.card::before{content:"";position:absolute;width:180px;height:180px;background:rgba(13,110,253,0.15);border-radius:50%;top:-60px;left:-60px;z-index:0;}
+.card::after{content:"";position:absolute;width:120px;height:120px;background:rgba(13,110,253,0.1);border-radius:50%;bottom:-50px;right:-50px;z-index:0;}
+.card *{position:relative; z-index:1;}
+
+/* Modal */
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);display:none;justify-content:center;align-items:center;z-index:1000;}
+.modal-content{background:#fff;padding:40px 35px;border-radius:25px;box-shadow:0 15px 40px rgba(0,0,0,0.3);text-align:center; max-width:500px; width:90%;}
+.modal-content h2{color:#0d6efd;margin-bottom:15px;}
+.modal-content p{margin-bottom:25px;font-size:18px;}
+.modal-content button{background:#0d6efd;color:#fff;padding:14px 35px;border:none;border-radius:10px;cursor:pointer;font-weight:bold;font-size:16px;}
+.modal-content button:hover{background:#0b5ed7;}
+
+/* Responsive */
+@media(max-width:1200px){
+  .cards-container{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));}
+}
+@media(max-width:768px){
+  .hero h1{font-size:38px;}
+  .hero p{font-size:17px;}
+  .cards-container{grid-template-columns:1fr;}
+  .card img{width:80px;height:80px;margin-bottom:15px;}
+}
+</style>
+<!-- Bootstrap CSS (RTL) -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom fixed-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <img src="images/WhatsApp Image 2025-10-11 at 18.11.06_61df944f.jpg" alt="logo" width="60" class="me-2">
+      <span class="brand-title">Academia Plus</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <form class="d-flex ms-auto me-3" id="searchForm" role="search">
+        <input id="searchInput" class="form-control me-2" type="search" placeholder="ابحث عن كورس أو مدرب..." aria-label="Search">
+        <button class="btn btn-primary" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </form>
+
+      <ul class="navbar-nav align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">الرئيسية</a></li>
+        <li class="nav-item"><a class="nav-link" href="pay-course.html">الكورسات المدفوعه</a></li>
+        <li class="nav-item"><a class="nav-link" href="trainer.html">المدربين</a></li>
+        <li class="nav-item"><a class="nav-link" href="artical.html">المقالات</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">من نحن </a></li>
+        <li class="nav-item ms-2"><a class="btnn" href="dashboard/login.html"> تسجيل دخول</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <h1>الكورسات المدفوعة</h1>
+  <p>اختر التراك الذي يناسبك وابدأ رحلتك الاحترافية مع كورساتنا المميزة المصممة بعناية.</p>
+</section>
+
+<section class="cards-container">
+  <div class="card">
+    <img src="https://cdn-icons-png.flaticon.com/512/919/919825.png" alt="Full Stack Icon">
+    <h3>Full Stack</h3>
+    <p>تراك كامل لتصبح مطور Full Stack محترف يشمل HTML, CSS, JS, React, Node.js, وDatabases. تعلم مشاريع عملية جاهزة للواقع.</p>
+    <div class="price">السعر: 3000EGP</div>
+
+    <a href="payment.html?course=دبلومة تطوير الويب&price=3000" class="bttn" style="text-decoration:none">اشترك الآن</a>
+   <a style="margin: 10px;" href="fullstak_course.html"><button class="btn" >التفاصيل</button></a> 
+  </div>
+
+  <div class="card">
+    <img src="images/WhatsApp Image 2025-10-11 at 19.23.54_0d98206c.jpg" alt="Mobile App Icon">
+    <h3>Mobile App</h3>
+    <p>تراك شامل لتطوير تطبيقات الهواتف باستخدام Flutter و React Native. تصميم واجهات متجاوبة وتعلم State Management وAPIs.</p>
+    <div class="price">السعر: 2500EGP</div>
+    <a href="payment.html?course= دبلومة تطوير تطبيقات الموبايل&price=2500" class="bttn" style="text-decoration:none">اشترك الآن</a>
+    <a style="margin: 10px;" href="mobilecourse.html"><button class="btn" >التفاصيل</button></a> 
+  </div>
+
+  <div class="card">
+    <img src="images/2082812.png" alt="Network Icon">
+    <h3>Network & Security</h3>
+    <p>تراك يركز على الشبكات، البروتوكولات، الأمن السيبراني، إدارة السيرفرات، وحماية البيانات من الهجمات.</p>
+    <div class="price">السعر: 3000EGP</div>
+    <a href="payment.html?course=دبلومة الشبكات والامن السيبرانى &price=3000" class="bttn" style="text-decoration:none">اشترك الآن</a>
+    <a style="margin: 10px;" href="networkcorse.html"><button class="btn" >التفاصيل</button></a> 
+  </div>
+
+  <div class="card">
+    <img src="https://cdn-icons-png.flaticon.com/512/919/919819.png" alt="AI Icon">
+    <h3>AI & Data Science</h3>
+    <p>تراك تعلم الذكاء الاصطناعي وتحليل البيانات، Machine Learning، Deep Learning، Python للتطبيقات العملية.</p>
+    <div class="price">السعر: 3800EGP</div>
+    <a href="payment.html?course=دبلومة الذكاء الاصطناعي&price=3800" class="bttn" style="text-decoration:none">اشترك الآن</a>
+    <a style="margin: 10px;" href="aicourse.html"><button class="btn" >التفاصيل</button></a> 
+  </div>
+
+  <div class="card">
+    <img src="https://cdn-icons-png.flaticon.com/512/919/919840.png" alt="Game Dev Icon">
+    <h3>Game Development</h3>
+    <p>تعلم تطوير الألعاب باستخدام Unity و Unreal Engine. إنشاء بيئات 3D، Physics، وLogic كامل للألعاب.</p>
+    <div class="price">السعر: 2500EGP</div>
+    <a href="payment.html?course=دبلومة تطوير الالعاب &price=2500" class="bttn" style="text-decoration:none">اشترك الآن</a>
+    <a style="margin: 10px;" href="gamecourse.html"><button class="btn" >التفاصيل</button></a> 
+  </div>
+
+  <div class="card">
+    <img src="https://cdn-icons-png.flaticon.com/512/919/919832.png" alt="DevOps Icon">
+    <h3>DevOps</h3>
+    <p>تراك متكامل عن CI/CD, Docker, Kubernetes, Jenkins, إدارة الخوادم ونشر المشاريع بشكل احترافي.</p>
+    <div class="price">السعر: 2000EGP</div>
+    <a href="payment.html?course=دبلومة DevOps &price=2000" class="bttn" style="text-decoration:none">اشترك الآن</a>
+    <a style="margin: 10px;" href="devopscourse.html"><button class="btn" >التفاصيل</button></a> 
+  </div>
+</section>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h2 id="modal-title">اشترك في التراك</h2>
+    <p id="modal-price">السعر: 0$</p>
+    <button onclick="closeModal()">تمام</button>
+  </div>
+</div>
+
+<script>
+// 3D Hover Effect
+const cards = document.querySelectorAll('.card');
+cards.forEach(card=>{
+  card.addEventListener('mousemove',(e)=>{
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    card.style.transform = `rotateY(${(x - rect.width/2)/12}deg) rotateX(${(rect.height/2 - y)/12}deg)`;
+  });
+  card.addEventListener('mouseleave',()=>{card.style.transform='rotateY(0deg) rotateX(0deg)';});
+});
+
+// Modal
+function openModal(track,price){
+  document.getElementById('modal-title').innerText = `اشترك في التراك: ${track}`;
+  document.getElementById('modal-price').innerText = `السعر: ${price}$`;
+  document.getElementById('modal').style.display='flex';
+}
+function closeModal(){
+  document.getElementById('modal').style.display='none';
+}
+</script>
+
+</body>
+</html>

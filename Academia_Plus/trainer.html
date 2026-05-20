@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فريق المدربين VIP — Academia Plus</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+body { font-family: 'Cairo', sans-serif; margin:0; background:#f4f6f8; }
+ /* ===== NAVBAR ===== */
+ .navbar {
+    background: linear-gradient(90deg, #1f2c9c, #2f80ed);
+    padding: 15px 25px;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .navbar-brand {
+    font-weight: 700;
+    color: #ffffff !important;
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+  }
+  
+  .nav-link {
+    font-weight: 500;
+    color: #f1f5f9 !important;
+    margin: 0px;
+    transition: 0.3s ease;
+  }
+  
+  .nav-link:hover {
+    color: #caf0f8 !important;
+  }
+  
+  
+  .btnn {
+    background-color: rgb(241, 240, 243);
+    color: #3712bd;
+    border: 1px solid rgb(67, 67, 248);
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin: 5px;
+    transition: 0.3s ease;
+    text-decoration: none;
+    font-weight: 500;
+
+  }
+  .btnn:hover {
+    background: #3f22e0;
+    transform: scale(1.05);
+    color: white;
+  }
+h2 { text-align:center; margin:20px 0; color:#0d6efd; }
+.trainers-container { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; padding:20px;margin-top: 50px; }
+
+.trainer-card { width:250px; background:#fff; border-radius:10px; padding:20px; text-align:center;
+               box-shadow:0 2px 8px rgba(0,0,0,0.1); transition: transform 0.3s, box-shadow 0.3s; cursor:pointer; }
+.trainer-card:hover { transform: translateY(-5px); box-shadow:0 5px 15px rgba(0,0,0,0.2); }
+
+.trainer-card i { color:#0d6efd; margin-bottom:10px; }
+.trainer-card h5 { margin:10px 0 5px; font-size:1.2em; }
+.trainer-card small { color:#6c757d; display:block; margin-bottom:10px; }
+.trainer-card p { font-size:0.9em; color:#495057; margin-bottom:15px; }
+.trainer-card button { padding:8px 15px; border:none; border-radius:5px; background:#0d6efd; color:#fff; cursor:pointer; transition:background 0.3s; }
+.trainer-card button:hover { background:#0b5ed7; }
+
+/* Modal Styles */
+.modal { display:none; position:fixed; z-index:1000; left:0; top:0; width:100%; height:100%; overflow:auto; background:rgba(0,0,0,0.6); }
+.modal-content { background:#fff; margin:10% auto; padding:20px; border-radius:10px; width:90%; max-width:500px; position:relative; }
+.close { position:absolute; top:10px; right:15px; font-size:25px; font-weight:bold; color:#aaa; cursor:pointer; }
+.close:hover { color:#000; }
+
+.modal-content h3 { margin-bottom:15px; color:#0d6efd; text-align:center; }
+.modal-content label { display:block; margin:10px 0 5px; }
+.modal-content select, .modal-content input { width:100%; padding:8px; margin-bottom:10px; border-radius:5px; border:1px solid #ccc; }
+.modal-content a { color:#0d6efd; text-decoration:none; margin-bottom:10px; display:block; }
+.modal-content button { background:#0d6efd; color:#fff; padding:10px 15px; border:none; border-radius:5px; cursor:pointer; width:100%; font-size:1em; transition:background 0.3s; }
+.modal-content button:hover { background:#0b5ed7; }
+
+@media(max-width:768px){ .trainer-card{width:45%;} }
+@media(max-width:480px){ .trainer-card{width:90%;} }
+</style>
+<!-- Bootstrap CSS (RTL) -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="images/WhatsApp Image 2025-10-11 at 18.11.06_61df944f.jpg" alt="logo" width="60" class="me-2">
+        <span class="brand-title">Academia Plus</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <form class="d-flex ms-auto me-3" id="searchForm" role="search">
+          <input id="searchInput" class="form-control me-2" type="search" placeholder="ابحث عن كورس أو مدرب..." aria-label="Search">
+          <button class="btn btn-primary" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+
+        <ul class="navbar-nav align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" href="pay-course.html">الكورسات المدفوعه</a></li>
+          <li class="nav-item"><a class="nav-link" href="trainer.html">المدربين</a></li>
+          <li class="nav-item"><a class="nav-link" href="artical.html">المقالات</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">من نحن </a></li>
+          <li class="nav-item ms-2"><a class="btnn" href="dashboard/login.html"> تسجيل دخول</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+<h2>فريق المدربين VIP — Academia Plus</h2>
+<div class="trainers-container" id="trainersContainer"></div>
+
+<!-- Modal -->
+<div class="modal" id="bookingModal">
+  <div class="modal-content">
+    <span class="close" id="modalClose">&times;</span>
+    <h3 id="modalTrainerName"></h3>
+    <label for="trackSelect">اختر Track:</label>
+    <select id="trackSelect"></select>
+    <a href="#" target="_blank" id="projectsLink">مشاريع سابقة للمدرب</a>
+    <button id="confirmBooking">تأكيد الحجز</button>
+  </div>
+</div>
+
+<script>
+const trainers = [
+  { name:"أ. أحمد سمير", tracks:["Front-End","React"], description:"تعلم HTML, CSS, JS وReact.", icon:"fa-solid fa-chalkboard-user", projects:"https://example.com/ahmed-projects" },
+  { name:"د. سارة نادر", tracks:["Data Scientist","Python"], description:"تحليل البيانات وMachine Learning.", icon:"fa-solid fa-database", projects:"https://example.com/sara-projects" },
+  { name:"م. خالد عمرو", tracks:["React / Fullstack","Node.js"], description:"تطوير Fullstack Apps.", icon:"fa-brands fa-react", projects:"https://example.com/khaled-projects" },
+  { name:"م. ندى عاطف", tracks:["UX/UI","Design Thinking"], description:"تصميم واجهات وتجربة مستخدم.", icon:"fa-solid fa-pencil", projects:"https://example.com/nada-projects" },
+  { name:"د. إيهاب سمير", tracks:["Node.js","APIs"], description:"برمجة Back-end وAPIs.", icon:"fa-brands fa-node-js", projects:"https://example.com/ehab-projects" },
+  { name:"م. ماي كلين", tracks:["Python","Automation"], description:"برمجة Python وتطبيقات عملية.", icon:"fa-brands fa-python", projects:"https://example.com/may-projects" },
+  { name:"م. طارق حسان", tracks:["Flutter","Mobile Apps"], description:"تطوير تطبيقات موبايل Cross-platform.", icon:"fa-brands fa-flutter", projects:"https://example.com/tarek-projects" },
+  { name:"م. لمى جمال", tracks:["PHP / Laravel","Back-End"], description:"برمجة Back-End وDatabases.", icon:"fa-brands fa-php", projects:"https://example.com/lama-projects" },   
+  { name:"أ. محمد محمود  ", tracks:["Network"], description:"Security & infrastructure", icon:"#", projects:"https://example.com/mohamed-projects" },
+  { name:"أ. احمد حسن   ", tracks:["Cyber Security"], description:"Protection & Ethical Hacking", icon:"#", projects:"https://example.com/ahmed-projects" }
+];
+
+const container = document.getElementById("trainersContainer");
+const modal = document.getElementById("bookingModal");
+const modalTrainerName = document.getElementById("modalTrainerName");
+const trackSelect = document.getElementById("trackSelect");
+const projectsLink = document.getElementById("projectsLink");
+const confirmBooking = document.getElementById("confirmBooking");
+const modalClose = document.getElementById("modalClose");
+
+trainers.forEach(trainer=>{
+  const div = document.createElement("div");
+  div.classList.add("trainer-card");
+  div.innerHTML=`
+    <i class="${trainer.icon} fa-3x"></i>
+    <h5>${trainer.name}</h5>  
+    <small>${trainer.tracks.join(", ")}</small>
+    <p>${trainer.description}</p>
+    <button onclick="openModal('${trainer.name}')">احجز الآن</button>
+  `;
+  container.appendChild(div);
+});
+
+function openModal(trainerName){
+  const trainer = trainers.find(t=>t.name===trainerName);
+  modalTrainerName.textContent = trainer.name;
+  trackSelect.innerHTML = "";
+  trainer.tracks.forEach(track=>{
+    const opt = document.createElement("option");
+    opt.value = track;
+    opt.textContent = track;
+    trackSelect.appendChild(opt);
+  });
+  projectsLink.href = trainer.projects;
+  modal.style.display="block";
+}
+
+modalClose.onclick = function(){ modal.style.display="none"; }
+window.onclick = function(event){ if(event.target==modal){ modal.style.display="none"; } }
+
+confirmBooking.onclick = function(){
+  const trainerName = modalTrainerName.textContent;
+  const track = trackSelect.value;
+  alert(`تم تأكيد الحجز مع ${trainerName} على Track: ${track} ✅`);
+  modal.style.display="none";
+}
+</script>
+
+</body>
+</html>

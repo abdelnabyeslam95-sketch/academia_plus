@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academia+ | Trainer Ultra PRO</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+
+<style>
+:root { --main:#1f2c9c; --bg:#f4f7fe; }
+body { font-family:'Cairo'; background:var(--bg); }
+
+.sidebar {
+width:280px; position:fixed; right:0; top:0; height:100vh;
+background:#fff; padding:20px; border-left:1px solid #eee;
+}
+
+.nav-link {
+display:flex; gap:10px; padding:12px;
+border-radius:12px; cursor:pointer; color:#555;
+}
+.nav-link.active, .nav-link:hover {
+background:var(--main); color:#fff;
+}
+
+.main { margin-right:280px; padding:30px; }
+
+.glass {
+background:#fff; padding:20px;
+border-radius:20px; box-shadow:0 10px 25px rgba(0,0,0,0.05);
+margin-bottom:20px;
+}
+
+.course-card {
+border-radius:20px; padding:15px;
+background:#fff; box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+
+.video-box iframe {
+width:100%; height:200px; border-radius:15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+<h4 class="fw-bold">Academia+ </h4>
+
+<div class="nav-link active" data-sec="dashboard">📊 Dashboard</div>
+<div class="nav-link" data-sec="courses">🎓 كورساتي</div>
+<div class="nav-link" data-sec="lessons">📚 الدروس</div>
+<div class="nav-link" data-sec="students">👨‍🎓 طلابي</div>
+<div class="nav-link" data-sec="reports">📊 التقارير</div>
+<div class="nav-link text-danger" onclick="logout()">🚪 خروج</div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="sec">
+<h2>لوحة تحكم الدكتور 🚀</h2>
+
+<div class="row g-3">
+<div class="col-md-3"><div class="glass">كورساتي <h3 id="cCount">0</h3></div></div>
+<div class="col-md-3"><div class="glass">الدروس <h3 id="lCount">0</h3></div></div>
+<div class="col-md-3"><div class="glass">الطلاب <h3 id="sCount">0</h3></div></div>
+<div class="col-md-3"><div class="glass">أرباحي 💰 <h3 id="revenue">0</h3></div></div>
+</div>
+
+</section>
+
+<!-- COURSES -->
+<section id="courses" class="sec" style="display:none;">
+
+<div class="glass">
+<h5>إضافة كورس</h5>
+<input id="courseTitle" class="form-control mb-2" placeholder="اسم الكورس">
+<input id="coursePrice" type="number" class="form-control mb-2" placeholder="السعر">
+<textarea id="courseDesc" class="form-control mb-2" placeholder="وصف الكورس"></textarea>
+<button class="btn btn-primary" onclick="createCourse()">إنشاء الكورس</button>
+</div>
+
+<div class="row g-3" id="coursesContainer"></div>
+
+</section>
+
+<!-- LESSONS -->
+<section id="lessons" class="sec" style="display:none;">
+<h3>إدارة الدروس</h3>
+
+<input id="lessonTitle" class="form-control mb-2" placeholder="عنوان الدرس">
+<input id="lessonVideo" class="form-control mb-2" placeholder="رابط الفيديو">
+<select id="courseSelect" class="form-control mb-2"></select>
+
+<button class="btn btn-success" onclick="publishLesson()">نشر الدرس</button>
+
+<hr>
+
+<div id="lessonsContainer"></div>
+</section>
+
+<!-- STUDENTS -->
+<section id="students" class="sec" style="display:none;">
+<h3>طلابي 👨‍🎓</h3>
+<div id="studentsContainer"></div>
+</section>
+
+<!-- REPORTS -->
+<section id="reports" class="sec" style="display:none;">
+<h3>التقارير 📊</h3>
+
+<div class="row g-3 mb-3">
+<div class="col-md-4"><div class="glass">إجمالي الأرباح 💰<h3 id="reportRevenue">0</h3></div></div>
+<div class="col-md-4"><div class="glass">عدد المبيعات 🛒<h3 id="reportSales">0</h3></div></div>
+<div class="col-md-4"><div class="glass">متوسط السعر 📈<h3 id="avgPrice">0</h3></div></div>
+</div>
+
+<div class="glass">
+<h5>تفاصيل الكورسات</h5>
+<div id="courseReports"></div>
+</div>
+</section>
+
+</div>
+
+<script>
+
+// NAV
+document.querySelectorAll('.nav-link[data-sec]').forEach(btn=>{
+btn.onclick = ()=>{
+document.querySelectorAll('.nav-link').forEach(n=>n.classList.remove('active'));
+btn.classList.add('active');
+document.querySelectorAll('.sec').forEach(s=>s.style.display="none");
+document.getElementById(btn.dataset.sec).style.display="block";
+}
+});
+
+// LOAD
+function load(){
+
+let courses = JSON.parse(localStorage.getItem("courses")) || [];
+let lessons = JSON.parse(localStorage.getItem("lessons")) || [];
+let users = JSON.parse(localStorage.getItem("users")) || [];
+
+let doctor = localStorage.getItem("currentDoctor") || "doctor1";
+let myCourses = courses.filter(c => c.instructor === doctor);
+
+// counters
+document.getElementById("cCount").innerText = myCourses.length;
+document.getElementById("lCount").innerText = lessons.length;
+
+// COURSES UI
+document.getElementById("coursesContainer").innerHTML =
+myCourses.map((c,i)=>`
+<div class="col-md-4">
+<div class="course-card">
+<h5>${c.name}</h5>
+<p class="small text-muted">${c.desc}</p>
+<p class="fw-bold">${c.price} جنيه</p>
+<button class="btn btn-sm btn-danger" onclick="deleteCourse(${i})">حذف</button>
+</div>
+</div>`).join("");
+
+// SELECT
+document.getElementById("courseSelect").innerHTML =
+myCourses.map(c=>`<option value="${c.id}">${c.name}</option>`).join("");
+
+// LESSONS
+document.getElementById("lessonsContainer").innerHTML =
+lessons.map(l=>`
+<div class="glass">
+<h6>${l.title}</h6>
+<div class="video-box">
+<iframe src="${convert(l.video)}"></iframe>
+</div>
+</div>`).join("");
+
+// STUDENTS + REPORTS
+let studentsHTML = [];
+let revenue = 0;
+let sales = 0;
+let studentsCount = 0;
+let reportHTML = [];
+
+myCourses.forEach(course=>{
+let courseStudents = 0;
+let courseRevenue = 0;
+
+users.forEach(user=>{
+if(user.courses && user.courses.includes(course.id)){
+studentsCount++;
+courseStudents++;
+revenue += course.price;
+courseRevenue += course.price;
+sales++;
+
+studentsHTML.push(`
+<div class="glass">
+<h6>${user.name}</h6>
+<p class="small text-muted">${course.name}</p>
+</div>`);
+}
+});
+
+reportHTML.push(`
+<div class="glass">
+<h6>${course.name}</h6>
+<p>👨‍🎓 ${courseStudents}</p>
+<p>💰 ${courseRevenue} جنيه</p>
+</div>`);
+});
+
+let avg = myCourses.length ? 
+(myCourses.reduce((a,c)=>a+c.price,0)/myCourses.length).toFixed(1)
+:0;
+
+// render
+document.getElementById("studentsContainer").innerHTML =
+studentsHTML.length ? studentsHTML.join("") : "لا يوجد طلاب";
+
+document.getElementById("sCount").innerText = studentsCount;
+document.getElementById("revenue").innerText = revenue + " جنيه";
+
+document.getElementById("reportRevenue").innerText = revenue + " جنيه";
+document.getElementById("reportSales").innerText = sales;
+document.getElementById("avgPrice").innerText = avg + " جنيه";
+document.getElementById("courseReports").innerHTML = reportHTML.join("");
+
+}
+
+// CREATE COURSE
+function createCourse(){
+let name = courseTitle.value;
+let price = coursePrice.value;
+let desc = courseDesc.value;
+
+let courses = JSON.parse(localStorage.getItem("courses")) || [];
+let instructor = localStorage.getItem("currentDoctor") || "doctor1";
+
+courses.push({id:Date.now(),name,price:+price,desc,instructor});
+localStorage.setItem("courses",JSON.stringify(courses));
+load();
+}
+
+// DELETE
+function deleteCourse(i){
+let courses = JSON.parse(localStorage.getItem("courses"));
+courses.splice(i,1);
+localStorage.setItem("courses",JSON.stringify(courses));
+load();
+}
+
+// LESSON
+function publishLesson(){
+let title = lessonTitle.value;
+let video = lessonVideo.value;
+let course = courseSelect.value;
+
+let lessons = JSON.parse(localStorage.getItem("lessons")) || [];
+lessons.push({title,video,course});
+localStorage.setItem("lessons",JSON.stringify(lessons));
+load();
+}
+
+// YOUTUBE
+function convert(url){
+return url.replace("watch?v=","embed/");
+}
+
+// LOGOUT
+function logout() {
+   
+    localStorage.removeItem('userToken'); 
+    
+   
+    window.location.href = "login.html"; 
+}
+window.onload = load;
+
+</script>
+
+</body>
+</html>

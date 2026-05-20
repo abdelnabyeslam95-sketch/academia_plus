@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دبلومة الذكاء الاصطناعي وعلوم البيانات الشاملة | AI & Data Science</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Cairo",sans-serif;
+}
+
+body{
+direction:rtl;
+background:#f4f6f9;
+scroll-behavior:smooth;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    background: linear-gradient(90deg, #1f2c9c, #2f80ed);
+    padding: 15px 25px;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .navbar-brand {
+    font-weight: 700;
+    color: #ffffff !important;
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+    text-decoration: none;
+  }
+  
+  .nav-link {
+    font-weight: 500;
+    color: #f1f5f9 !important;
+    margin: 0px;
+    transition: 0.3s ease;
+    text-decoration: none;
+  }
+  
+  .nav-link:hover { color: #caf0f8 !important; }
+  
+  .btnn {
+    background-color: rgb(241, 240, 243);
+    color: #3712bd;
+    border: 1px solid rgb(67, 67, 248);
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin: 5px;
+    transition: 0.3s ease;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .btnn:hover {
+    background: #3f22e0;
+    transform: scale(1.05);
+    color: white;
+  }
+
+/* Hero */
+.hero{
+background: linear-gradient(135deg, #0f172a, #1e40af);
+color:#fff;
+padding:100px 0;
+}
+.hero-content{
+width:85%;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+}
+.hero-text{ max-width:600px; }
+.hero-text h1{ font-size:45px; margin-bottom:15px; line-height: 1.3; }
+.hero-text p{ font-size: 1.1rem; line-height:1.9; margin-bottom:25px; color: #cbd5e1; }
+.bttn{
+background:#ffc107;
+border:none;
+padding:14px 35px;
+border-radius:8px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+.bttn:hover{ background:#e0a800; transform:scale(1.05); }
+.hero img{ width:300px; filter: drop-shadow(0 0 20px rgba(59, 130, 246, 0.5)); }
+
+/* Sections */
+section{ padding:80px 0; }
+.container{ width:85%; margin:auto; }
+h2{ color:#0d6efd; margin-bottom:40px; font-size:32px; text-align: center; }
+
+/* Stats */
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+.stat{
+background:#fff;
+padding:30px;
+text-align:center;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.05);
+border-bottom: 5px solid #ffc107;
+}
+.stat h3{ color:#0d6efd; font-size:30px; margin-bottom: 5px; }
+
+/* Grid Cards */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+.card{
+background:#fff;
+padding:30px;
+border-right:5px solid #0d6efd;
+border-radius:12px;
+box-shadow:0 4px 15px rgba(0,0,0,.06);
+transition:.3s;
+}
+.card:hover{ transform:translateY(-8px); }
+.card i { font-size: 35px; color: #0d6efd; margin-bottom: 20px; display: block; }
+
+/* Youtube Section */
+.youtube-section { background: #f1f5f9; }
+.yt-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    border-top: 5px solid #ff0000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.yt-card i { font-size: 45px; color: #ff0000; margin-bottom: 15px; }
+.yt-link { color: #ff0000; font-weight: bold; text-decoration: none; font-size: 1.1rem; }
+
+/* Accordion */
+.accordion{ background:#fff; border-radius:12px; margin-bottom:15px; overflow:hidden; box-shadow: 0 3px 6px rgba(0,0,0,0.05); }
+.accordion-header{
+padding:20px;
+cursor:pointer;
+font-weight:bold;
+background:#1e40af;
+color:#fff;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+.accordion-content{ display:none; padding:20px; background:#f8fafc; line-height: 2; border-top: 1px solid #e2e8f0; }
+
+/* Tools Section */
+.tool-tag {
+    display: inline-block;
+    background: #eff6ff;
+    color: #1d4ed8;
+    padding: 10px 20px;
+    border-radius: 8px;
+    margin: 6px;
+    font-weight: bold;
+    border: 1px solid #bfdbfe;
+}
+
+/* Instructor */
+.instructor{ display:flex; gap:40px; align-items:center; flex-wrap:wrap; background: #fff; padding: 40px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+.instructor img{ width:180px; height: 180px; border-radius:50%; border: 6px solid #0d6efd; object-fit: cover; }
+
+/* CTA */
+.cta{ background: linear-gradient(135deg, #1e40af, #1e3a8a); color:#fff; text-align:center; padding:100px 0; }
+.cta h2{ color:#fff; font-size:36px; margin-bottom:25px; }
+
+/* Responsive */
+@media(max-width:768px){
+.hero-content{ text-align:center; justify-content: center; }
+.hero img{ margin-top:50px; width: 220px; }
+.instructor{ text-align: center; justify-content: center; }
+}
+</style>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom fixed-top">
+        <div class="container">
+          <a class="navbar-brand d-flex align-items-center" href="#">
+            <img src="images/WhatsApp Image 2025-10-11 at 18.11.06_61df944f.jpg" alt="logo" width="60" class="me-2">
+            <span class="brand-title">Academia Plus</span>
+          </a>
+    
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navMenu">
+            <form class="d-flex ms-auto me-3" id="searchForm" role="search">
+              <input id="searchInput" class="form-control me-2" type="search" placeholder="ابحث عن كورس أو مدرب..." aria-label="Search">
+              <button class="btn btn-primary" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </form>
+    
+            <ul class="navbar-nav align-items-lg-center">
+              <li class="nav-item"><a class="nav-link" href="index.html">الرئيسية</a></li>
+              <li class="nav-item"><a class="nav-link" href="pay-course.html">الكورسات المدفوعه</a></li>
+              <li class="nav-item"><a class="nav-link" href="trainer.html">المدربين</a></li>
+              <li class="nav-item"><a class="nav-link" href="artical.html">المقالات</a></li>
+              <li class="nav-item"><a class="nav-link" href="about.html">من نحن </a></li>
+              <li class="nav-item ms-2"><a class="btnn" href="dashboard/login.html"> تسجيل دخول</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    
+
+<section class="hero">
+<div class="hero-content">
+<div class="hero-text">
+<h1>اصنع المستقبل مع دبلومة الذكاء الاصطناعي وعلوم البيانات</h1>
+<p>انضم إلى الثورة التكنولوجية. تعلم كيف تحول البيانات الخام إلى قرارات ذكية، وابنِ نماذج تتعلم وتفكر وتتوقع المستقبل باستخدام أقوى خوارزميات الـ Machine Learning.</p>
+<button class="bttn">احجز مقعدك </button>
+</div>
+<img src="https://cdn-icons-png.flaticon.com/512/2103/2103811.png" alt="AI Brain Icon">
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="stats">
+<div class="stat"><h3>300+</h3><p>ساعة تدريبية</p></div>
+<div class="stat"><h3>12</h3><p>مشروع حقيقي</p></div>
+<div class="stat"><h3>Mastery</h3><p>من الصفر للاحتراف</p></div>
+<div class="stat"><h3>Premium</h3><p>دعم من خبراء</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<h2>محاور الدبلومة الرئيسية</h2>
+<div class="grid">
+<div class="card"><i class="fas fa-chart-line"></i> تحليل البيانات الضخمة (Big Data Analysis)</div>
+<div class="card"><i class="fas fa-robot"></i> تعلم الآلة (Machine Learning)</div>
+<div class="card"><i class="fas fa-brain"></i> التعلم العميق (Deep Learning)</div>
+<div class="card"><i class="fas fa-database"></i> هندسة البيانات و SQL / NoSQL</div>
+<div class="card"><i class="fas fa-eye"></i> الرؤية الحاسوبية (Computer Vision)</div>
+<div class="card"><i class="fas fa-comment-dots"></i> معالجة اللغات الطبيعية (NLP)</div>
+</div>
+</div>
+</section>
+
+<section style="background: #fff;">
+<div class="container text-center">
+<h2>ترسانة الأدوات والتقنيات</h2>
+<p style="margin-bottom: 35px;">ستتقن العمل على الأدوات التي تستخدمها Google و Meta و Amazon:</p>
+<div class="tool-tag">Python (Pandas, NumPy)</div>
+<div class="tool-tag">TensorFlow & PyTorch</div>
+<div class="tool-tag">Scikit-Learn</div>
+<div class="tool-tag">Matplotlib & Seaborn</div>
+<div class="tool-tag">Jupyter Notebooks</div>
+<div class="tool-tag">Power BI & Tableau</div>
+<div class="tool-tag">Hadoop & Spark</div>
+<div class="tool-tag">Keras</div>
+</div>
+</section>
+
+<section id="content">
+<div class="container">
+<h2>خارطة الطريق (Roadmap)</h2>
+
+<div class="accordion">
+<div class="accordion-header">المرحلة الأولى: التأسيس البرمجي والرياضي <span>+</span></div>
+<div class="accordion-content">
+    * إتقان لغة Python للبيانات.<br>
+    * الاحتمالات والإحصاء لعلوم البيانات.<br>
+    * الجبر الخطي وحساب التفاضل للمبرمجين.
+</div>
+</div>
+
+<div class="accordion">
+<div class="accordion-header">المرحلة الثانية: استكشاف ومعالجة البيانات <span>+</span></div>
+<div class="accordion-content">
+    * تنظيف البيانات (Data Cleaning).<br>
+    * تصور البيانات (Data Visualization).<br>
+    * استخراج الأنماط من البيانات غير المنظمة.
+</div>
+</div>
+
+<div class="accordion">
+<div class="accordion-header">المرحلة الثالثة: احتراف الـ Machine Learning <span>+</span></div>
+<div class="accordion-content">
+    * خوارزميات التصنيف والتنبؤ (Regression & Classification).<br>
+    * التعلم غير الخاضع للإشراف (Clustering).<br>
+    * تقييم النماذج وتحسين الأداء.
+</div>
+</div>
+
+<div class="accordion">
+<div class="accordion-header">المرحلة الرابعة: التعلم العميق والذكاء التوليدي <span>+</span></div>
+<div class="accordion-content">
+    * الشبكات العصبية (Neural Networks).<br>
+    * التعامل مع الصور والنصوص.<br>
+    * مقدمة في LLMs و Generative AI.
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="youtube-section">
+<div class="container">
+<h2>أفضل المصادر التعليمية العالمية</h2>
+<div class="grid">
+    <div class="yt-card">
+        <i class="fab fa-youtube"></i>
+        <h4>Sentdex</h4>
+        <p>المرجع الأول لتعلم الـ Machine Learning والبرمجة المتقدمة بباثيون.</p>
+        <a href="#" class="yt-link">انتقل للقناة</a>
+    </div>
+    <div class="yt-card">
+        <i class="fab fa-youtube"></i>
+        <h4>Hesham Asem</h4>
+        <p>من أفضل القنوات العربية التي تشرح الذكاء الاصطناعي بشكل أكاديمي وعملي مذهل.</p>
+        <a href="#" class="yt-link">انتقل للقناة</a>
+    </div>
+    <div class="yt-card">
+        <i class="fab fa-youtube"></i>
+        <h4>Krish Naik</h4>
+        <p>قناة شاملة تغطي مسارات علم البيانات من البداية وحتى التوظيف.</p>
+        <a href="#" class="yt-link">انتقل للقناة</a>
+    </div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<h2>مشاريع ستضيفها لسيرتك الذاتية</h2>
+<div class="grid">
+    <div class="card">
+        <h4>التنبؤ بأسعار الأسهم</h4>
+        <p>بناء نموذج يتوقع اتجاهات السوق باستخدام البيانات التاريخية.</p>
+    </div>
+    <div class="card">
+        <h4>نظام التعرف على الوجوه</h4>
+        <p>تطبيق يستخدم Computer Vision لتمييز الأشخاص بدقة عالية.</p>
+    </div>
+    <div class="card">
+        <h4>تحليل مشاعر العملاء</h4>
+        <p>نظام يحلل آلاف التقييمات ويحدد هل هي إيجابية أم سلبية آلياً.</p>
+    </div>
+</div>
+</div>
+</section>
+
+<section id="instructor" style="background: #fdfdfd;">
+<div class="container">
+<h2>كبار المحاضرين</h2>
+<div class="instructor">
+<img src="https://cdn-icons-png.flaticon.com/512/1995/1995531.png" alt="AI Expert">
+<div>
+    <h3>د. أحمد سامي</h3>
+    <p>باحث في مجال الذكاء الاصطناعي ومستشار بيانات لشركات دولية. حاصل على الدكتوراه في Machine Learning ولديه خبرة في تدريب أكثر من 10,000 طالب عبر الإنترنت.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<h2>الأسئلة المتكررة</h2>
+<div class="accordion">
+    <div class="accordion-header">هل يجب أن أكون عبقرياً في الرياضيات؟ <span>?</span></div>
+    <div class="accordion-content">لا، نحن نشرح الرياضيات المطلوبة فقط للذكاء الاصطناعي بأسلوب مبسط وعملي بعيداً عن التعقيد الأكاديمي.</div>
+</div>
+<div class="accordion">
+    <div class="accordion-header">ما هي فرص العمل المتاحة بعد الكورس؟ <span>?</span></div>
+    <div class="accordion-content">يمكنك العمل كـ Data Scientist, ML Engineer, Data Analyst، أو AI Developer، وهي من أعلى الوظائف أجراً حالياً.</div>
+</div>
+</div>
+</section>
+
+<section class="cta">
+<div class="container">
+<h2>ابدأ عصرك الجديد مع الذكاء الاصطناعي</h2>
+<p style="margin-bottom: 40px; color: #e2e8f0; font-size: 1.2rem;">المستقبل لا ينتظر، كن أنت من يصنعه.</p>
+<a href="payment.html?course=دبلومة الذكاء الاصطناعي&price=3800" class="bttn" style="text-decoration:none">اشترك الآن</a>
+</div>
+</section>
+
+<script>
+document.querySelectorAll(".accordion-header").forEach(item=>{
+item.addEventListener("click",()=>{
+const content=item.nextElementSibling;
+content.style.display = content.style.display==="block" ? "none":"block";
+});
+});
+</script>
+
+</body>
+</html>
